@@ -1,9 +1,9 @@
 module alu
   import cpu_pkg::*;
 (
-    input  logic [31:0] a,
-    input  logic [31:0] b,
-    input  alu_op_e    op, // ALU operation
+    input logic [31:0] a,
+    input logic [31:0] b,
+    input alu_op_e op, // ALU operation
     output logic [31:0] y // 32-bit output
 );
 always @(*) begin
