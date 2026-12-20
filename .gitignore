@@ -1,0 +1,8 @@
+build/
+tools/rars.jar
+*.vcd
+quartus/db/
+quartus/incremental_db/
+quartus/output_files/
+quartus/*.qws
+quartus/*.bak
