@@ -4,13 +4,13 @@ module tb_imm_gen;
   import cpu_pkg::*;
 
   logic [31:0] instr, imm;
-  imm_sel_e    sel;
+  imm_sel_e    select;
   int          errors = 0;
 
-  imm_gen dut (.instr(instr), .sel(sel), .imm(imm));
+  imm_gen dut (.instr(instr), .sel(select), .imm(imm));
 
   task automatic check(input string asm, input logic [31:0] word, input imm_sel_e s, input logic [31:0] expected);
-    instr = word; sel = s;
+    instr = word; select = s;
     #1;
     if (imm !== expected) begin
       errors++;

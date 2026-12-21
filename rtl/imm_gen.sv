@@ -2,12 +2,12 @@ module imm_gen
   import cpu_pkg::*;
   (
     input logic [31:0] instr,
-    input imm_sel_e select,
+    input imm_sel_e sel,
     output logic [31:0] imm
   );
 
   always_comb begin
-    case (select)
+    case (sel)
       IMM_I: imm = {{20{instr[31]}}, instr[31:20]};
       IMM_S: imm = {{20{instr[31]}}, instr[31:25], instr[11:7]};
       IMM_B: imm = {{19{instr[31]}}, instr[31], instr[7], instr[30:25], instr[11:8], 1'b0};
