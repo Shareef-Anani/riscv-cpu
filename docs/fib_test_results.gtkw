@@ -1,0 +1,38 @@
+[*]
+[*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+[*] Tue Dec 29 19:54:28 2026
+[*]
+[dumpfile] "/home/shareefa/riscv-cpu/build/tests/fib.vcd"
+[dumpfile_mtime] "Tue Dec 29 19:34:51 2026"
+[dumpfile_size] 68983
+[savefile] "/home/shareefa/riscv-cpu/docs/fib_test_results.gtkw"
+[timestart] 0
+[size] 2560 1315
+[pos] -1 -1
+*-14.262385 203090 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_cpu.
+[treeopen] tb_cpu.dut.
+[treeopen] tb_cpu.dut.u_dmem.
+[treeopen] tb_cpu.dut.u_rf.
+[sst_width] 218
+[signals_width] 134
+[sst_expanded] 1
+[sst_vpaned_height] 429
+@28
+tb_cpu.dut.clk
+@22
+tb_cpu.dut.pc[31:0]
+tb_cpu.dut.instr[31:0]
+tb_cpu.dut.alu_a[31:0]
+tb_cpu.dut.alu_b[31:0]
+tb_cpu.dut.alu_y[31:0]
+tb_cpu.dut.wb_val[31:0]
+@28
+tb_cpu.dut.reg_we
+tb_cpu.dut.mem_we
+@24
+tb_cpu.dut.pc_next[31:0]
+@28
+tb_cpu.dut.taken
+[pattern_trace] 1
+[pattern_trace] 0
