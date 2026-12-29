@@ -191,6 +191,7 @@ always_comb begin
     endcase
 end
 
+// synthesis translate_off
 // assert alignment and legality of instructions
 always @(posedge clk) begin
     if (!rst) begin
@@ -198,5 +199,6 @@ always @(posedge clk) begin
         assert(!illegal) else $error("Illegal instruction %h at pc %h", instr, pc);
     end
 end
+// synthesis translate_on
 
 endmodule
