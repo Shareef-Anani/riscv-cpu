@@ -2,7 +2,8 @@ module cpu
   import cpu_pkg::*;
 #(
     parameter int IMEM_WORDS = 2048,
-    parameter int DMEM_WORDS = 2048
+    parameter int DMEM_WORDS = 2048,
+    parameter IMEM_INIT = ""
 )(
     input logic clk,
     input logic rst,
@@ -49,8 +50,9 @@ end
 assign pc_plus4 = pc + 32'd4;
 
 // fetch instruction from imem
-imem #(.WORDS(IMEM_WORDS)) u_imem (
-    .addr(pc),
+imem #(.WORDS(IMEM_WORDS), .INIT_FILE(IMEM_INIT)) u_imem (
+    .clk,
+    .addr_next(pc_next),
     .rdata(instr)
 );
 
@@ -120,7 +122,9 @@ end
 
 // next PC
 always_comb begin
-    if (is_jal || (is_branch && taken))
+    if (rst)
+        pc_next = '0;
+    else if (is_jal || (is_branch && taken))
         pc_next = pc + imm;
     else if (is_jalr)
         pc_next = alu_y & ~32'd1;
