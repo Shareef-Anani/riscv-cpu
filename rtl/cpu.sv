@@ -1,5 +1,6 @@
-import cpu_pkg::*;
-module cpu #(
+module cpu
+  import cpu_pkg::*;
+#(
     parameter int IMEM_WORDS = 2048,
     parameter int DMEM_WORDS = 2048
 )(
@@ -151,7 +152,7 @@ assign in_dmem = (alu_y[31:13] == 19'd1);
 always_ff @(posedge clk) begin
     if (rst)
         leds <= '0;
-    else if (mem_we && alu_y[31:13] == 19'd1) // write to dmem
+    else if (mem_we && alu_y == 32'h0000_7F00)
         leds <=rs2_val;
 end
 
